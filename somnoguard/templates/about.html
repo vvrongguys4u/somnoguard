@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tentang - SomnoGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --primary-hover: #1d4ed8;
+        --bg-color: #f8fafc;
+        --surface-color: #ffffff;
+        --text-main: #0f172a;
+        --text-secondary: #64748b;
+        --success-color: #10b981;
+        --danger-color: #ef4444;
+        --warning-color: #f59e0b;
+        --border-radius: 12px;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .navbar {
+        background-color: var(--surface-color);
+        padding: 1rem 5%;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .navbar-brand {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+      }
+
+      .nav-links li a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-weight: 500;
+        transition: color 0.3s ease;
+        padding: 0.5rem;
+      }
+
+      .nav-links li a:hover,
+      .nav-links li a.active {
+        color: var(--primary-color);
+      }
+
+      .lang-switcher {
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        background-color: var(--surface-color);
+        color: var(--text-main);
+        font-weight: 500;
+        cursor: pointer;
+        outline: none;
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 2rem 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .view-section {
+        animation: fadeIn 0.4s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card {
+        background: var(--surface-color);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 1.5rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .grid-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      footer {
+        text-align: center;
+        padding: 1.5rem;
+        background-color: var(--surface-color);
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        border-top: 1px solid #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="{{ url_for('dashboard') }}" class="navbar-brand">SomnoGuard</a>
+      <div class="nav-controls">
+        <ul class="nav-links">
+          <li><a id="nav-dashboard" href="{{ url_for('dashboard') }}" data-i18n="nav_dashboard">Beranda</a></li>
+          <li><a id="nav-deteksi" href="{{ url_for('deteksi') }}" data-i18n="nav_deteksi">Deteksi</a></li>
+          <li><a id="nav-tentang" class="active" href="{{ url_for('tentang') }}" data-i18n="nav_tentang">Tentang</a></li>
+        </ul>
+        <select id="lang-switcher" class="lang-switcher">
+          <option value="id">🇮🇩 Indonesia</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ja">🇯🇵 日本語</option>
+        </select>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <section id="view-tentang" class="view-section active">
+        <div class="card">
+          <h2 style="margin-bottom: 1.5rem; color: var(--primary-color)" data-i18n="about_title">Tentang Proyek SomnoGuard</h2>
+
+          <div>
+            <div>
+              <h3 style="margin-bottom: 0.5rem" data-i18n="about_goal_title">Tujuan Sistem</h3>
+              <p style="color: var(--text-secondary); margin-bottom: 1.5rem" data-i18n="about_goal_desc">
+                Proyek ini dibangun untuk mendeteksi tanda-tanda awal kantuk melalui analisis pergerakan kelopak mata (berkedip atau terpejam). Tujuannya adalah memberikan peringatan dini demi menghindari kecelakaan atau kesalahan kerja akibat menurunnya kewaspadaan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer-text">
+      &copy; 2026 Proyek Deteksi Mata Mengantuk
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

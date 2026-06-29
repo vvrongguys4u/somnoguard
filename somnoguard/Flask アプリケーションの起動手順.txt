@@ -1,0 +1,130 @@
+Flask Webサイト起動手順（Somnoguard）
+1. プロジェクトフォルダへ移動する
+
+PowerShell を開き、プロジェクトフォルダへ移動します。
+
+cd D:\somnoguard\somnoguard
+
+現在のフォルダ内容を確認します。
+
+dir
+
+以下のファイル・フォルダが存在することを確認してください。
+
+app.py
+templates/
+static/
+venv/
+2. 仮想環境（venv）を有効化する
+
+最初に以下のコマンドを実行しました。
+
+venv\Scripts\activate
+
+しかし、このコマンドは PowerShell 用ではないため実行できませんでした。
+
+PowerShell での正しいコマンド：
+
+.\venv\Scripts\Activate.ps1
+
+正常に有効化されると、以下のように表示されます。
+
+(venv) PS D:\somnoguard\somnoguard>
+3. 仮想環境（venv）を再作成する
+
+仮想環境を有効化した後、次のエラーが発生しました。
+
+Fatal error in launcher
+Unable to create process...
+原因
+プロジェクトフォルダの場所が変更された
+venv が古い Python パスを参照していた
+解決方法
+
+仮想環境を終了：
+
+deactivate
+
+既存の venv を削除：
+
+Remove-Item -Recurse -Force .\venv
+
+新しい venv を作成：
+
+py -m venv venv
+
+再度有効化：
+
+.\venv\Scripts\Activate.ps1
+4. requirements.txt を確認する
+
+依存ライブラリをインストールするため、次のコマンドを実行しました。
+
+python -m pip install -r requirements.txt
+
+しかし、次のエラーが発生しました。
+
+No such file or directory: requirements.txt
+
+フォルダを確認した結果：
+
+dir
+
+requirements.txt ファイルは存在していませんでした。
+
+5. app.py から必要なライブラリを確認する
+
+app.py の内容：
+
+from flask import Flask, render_template
+
+Flask のみ使用していたため、Flask をインストールしました。
+
+python -m pip install flask
+6. Flask Webサイトを起動する
+
+アプリケーションを起動：
+
+python app.py
+
+正常に起動すると、以下のように表示されます。
+
+* Serving Flask app 'app'
+* Debug mode: on
+* Running on http://127.0.0.1:5000
+
+ブラウザからアクセス：
+
+http://127.0.0.1:5000
+
+または：
+
+http://localhost:5000
+7. 最終的なプロジェクト構成
+somnoguard/
+│
+├── app.py
+├── static/
+├── templates/
+│   ├── home.html
+│   ├── detection.html
+│   └── about.html
+└── venv/
+8. 利用可能なルート
+
+ダッシュボード：
+
+/
+
+検出ページ：
+
+/ deteksi
+
+Webサイトについて：
+
+/ tentang
+
+アクセス例：
+
+http://127.0.0.1:5000/deteksi
+http://127.0.0.1:5000/tentang
